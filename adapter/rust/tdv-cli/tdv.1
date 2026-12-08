@@ -1,6 +1,6 @@
 .\" tdv(1): configure the TDV 2200 keyboard USB adapter.
 .\" Written ahead of the tool: it is the specification for tdv-cli.
-.Dd November 25, 2026
+.Dd December 8, 2026
 .Dt TDV 1
 .Os
 .Sh NAME
@@ -173,7 +173,12 @@ A media key:
 .Ql NextTrack ,
 .Ql PreviousTrack ,
 .Ql BrightnessUp ,
-.Ql BrightnessDown .
+.Ql BrightnessDown ,
+.Ql Eject .
+.It Ar system
+.Ql Sleep ,
+.Ql PowerOff ,
+.Ql Wake .
 .It Cm layer: Ns Ar N
 Switches to layer
 .Ar N
@@ -296,7 +301,23 @@ Default
 A beep when a layer is toggled on or off.
 Default
 .Cm off .
+.It Cm eager Cm on | off
+Report a key press on the keyboard's first scan that sees it, about 7 ms
+sooner; releases are still debounced.
+A noise spike on a row line then shows as a short key press.
+Default
+.Cm on .
+.It Cm baud Cm 2400 | 4800
+How fast the keyboard sends.
+Default
+.Cm 4800 .
 .El
+.Pp
+.Cm eager
+and
+.Cm baud
+need the raw-only keyboard ROM from November 2026 or later; with an older
+ROM they are kept but have no effect.
 .It Cm send Ar byte ...
 Sends command bytes, in hexadecimal, straight to the keyboard, for
 example
@@ -411,6 +432,9 @@ caps = "caps"
 
 [options]
 click = false
+layer-beep = false
+eager = true
+baud = 4800
 .Ed
 .Sh ENVIRONMENT
 .Bl -tag -width TDV_DEVICE
@@ -480,12 +504,18 @@ SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="0001", \e
 On Windows the adapter's descriptors make Windows load its WinUSB driver
 by itself.
 macOS needs nothing.
+.Pp
+.Nm tdv-gui
+offers the same settings in a window, with a simulated adapter for trying
+them out.
 .Sh SEE ALSO
 The project repository,
 .Lk https://github.com/Mammux/tdv2200kbd ,
 and in it
 .Pa docs/rust-plan.md
 (design),
+.Pa docs/config-protocol.md
+(the protocol),
 .Pa docs/protocol.md
 (keyboard commands) and
 .Pa firmware/965313-0-layout.txt

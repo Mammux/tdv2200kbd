@@ -1,0 +1,18 @@
+[package]
+name = "tdv-gui"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Configure the TDV 2200 keyboard adapter"
+
+[[bin]]
+name = "tdv-gui"
+path = "src/main.rs"
+
+[dependencies]
+tdv-core = { path = "../tdv-core", features = ["std"] }
+cpui = "0.1.4"
+cpui-render = "0.1.4"
+nusb = "0.2"
+heapless = "0.9"

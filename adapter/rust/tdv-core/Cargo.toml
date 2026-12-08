@@ -1,0 +1,18 @@
+[package]
+name = "tdv-core"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "TDV 2200 adapter: keys, actions, configuration and the configuration protocol"
+
+[features]
+default = []
+# Host-side extras: the TOML settings file.
+std = ["dep:toml"]
+
+[dependencies]
+serde = { version = "1", default-features = false, features = ["derive"] }
+postcard = { version = "1", default-features = false }
+heapless = { version = "0.9", features = ["serde"] }
+toml = { version = "0.9", optional = true }

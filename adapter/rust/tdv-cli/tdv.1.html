@@ -285,7 +285,12 @@ a { color: var(--accent); }
       <code class="Li">NextTrack</code>,
       <code class="Li">PreviousTrack</code>,
       <code class="Li">BrightnessUp</code>,
-      <code class="Li">BrightnessDown</code>.</dd>
+      <code class="Li">BrightnessDown</code>,
+      <code class="Li">Eject</code>.</dd>
+  <dt><var class="Ar">system</var></dt>
+  <dd><code class="Li">Sleep</code>,
+      <code class="Li">PowerOff</code>,
+      <code class="Li">Wake</code>.</dd>
   <dt id="layer:"><a class="permalink" href="#layer:"><code class="Cm">layer:</code></a><var class="Ar">N</var></dt>
   <dd>Switches to layer <var class="Ar">N</var> while the key is held.</dd>
   <dt id="toggle:"><a class="permalink" href="#toggle:"><code class="Cm">toggle:</code></a><var class="Ar">N</var></dt>
@@ -384,7 +389,22 @@ a { color: var(--accent); }
         <a class="permalink" href="#off~2"><code class="Cm" id="off~2">off</code></a></dt>
       <dd>A beep when a layer is toggled on or off. Default
           <code class="Cm">off</code>.</dd>
+      <dt id="eager"><a class="permalink" href="#eager"><code class="Cm">eager</code></a>
+        <code class="Cm">on</code> |
+        <a class="permalink" href="#off~3"><code class="Cm" id="off~3">off</code></a></dt>
+      <dd>Report a key press on the keyboard's first scan that sees it, about 7
+          ms sooner; releases are still debounced. A noise spike on a row line
+          then shows as a short key press. Default
+        <code class="Cm">on</code>.</dd>
+      <dt id="baud"><a class="permalink" href="#baud"><code class="Cm">baud</code></a>
+        <code class="Cm">2400</code> |
+        <a class="permalink" href="#4800"><code class="Cm" id="4800">4800</code></a></dt>
+      <dd>How fast the keyboard sends. Default
+        <code class="Cm">4800</code>.</dd>
     </dl>
+    <p class="Pp"><code class="Cm">eager</code> and <code class="Cm">baud</code>
+        need the raw-only keyboard ROM from November 2026 or later; with an
+        older ROM they are kept but have no effect.</p>
   </dd>
   <dt id="send"><a class="permalink" href="#send"><code class="Cm">send</code></a>
     <var class="Ar">byte ...</var></dt>
@@ -485,7 +505,10 @@ caps = &quot;caps&quot;
 1    = &quot;layer:1&quot;
 
 [options]
-click = false</pre>
+click = false
+layer-beep = false
+eager = true
+baud = 4800</pre>
 </div>
 </section>
 <section class="Sh">
@@ -557,6 +580,8 @@ tdv save</pre>
 </div>
 <p class="Pp">On Windows the adapter's descriptors make Windows load its WinUSB
     driver by itself. macOS needs nothing.</p>
+<p class="Pp"><code class="Nm">tdv-gui</code> offers the same settings in a
+    window, with a simulated adapter for trying them out.</p>
 </section>
 <section class="Sh">
 <h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
@@ -564,6 +589,7 @@ tdv save</pre>
 <p class="Pp">The project repository,
     <a class="Lk" href="https://github.com/Mammux/tdv2200kbd">https://github.com/Mammux/tdv2200kbd</a>,
     and in it <span class="Pa">docs/rust-plan.md</span> (design),
+    <span class="Pa">docs/config-protocol.md</span> (the protocol),
     <span class="Pa">docs/protocol.md</span> (keyboard commands) and
     <span class="Pa">firmware/965313-0-layout.txt</span> (key positions and
     legends).</p>
@@ -583,7 +609,7 @@ tdv save</pre>
 </div>
 <table class="foot">
   <tr>
-    <td class="foot-date">November 25, 2026</td>
+    <td class="foot-date">December 8, 2026</td>
     <td class="foot-os">Debian</td>
   </tr>
 </table>

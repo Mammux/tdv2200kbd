@@ -1,0 +1,17 @@
+# Host-side crates. The firmware (tdv-fw) builds on its own, for the Pico.
+[workspace]
+resolver = "3"
+members = ["tdv-core", "tdv-gui"]
+exclude = ["tdv-fw"]
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+codegen-units = 4
+strip = true
+
+# cpui's own advice: optimise dependencies in debug builds too, or the
+# interface is too slow to judge.
+[profile.dev.package."*"]
+opt-level = 2
+debug = false

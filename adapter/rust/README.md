@@ -3,10 +3,62 @@
 Work in progress; see [the plan](../../docs/rust-plan.md). The CircuitPython
 firmware in [`../usb`](../usb) is still the one to use as a keyboard.
 
-The command-line tool `tdv` isn't written yet; its man page
+The command-line tool `tdv` isn't written yet (the window below does the same things); its man page
 [`tdv-cli/tdv.1`](tdv-cli/tdv.1) describes how it will work
 (`man ./tdv-cli/tdv.1` to read it, or open [`tdv-cli/tdv.1.html`](tdv-cli/tdv.1.html);
 `tdv-cli/make-html.sh` regenerates the HTML).
+
+## Configuration window (`tdv-gui`)
+
+![The keys page](tdv-gui/screenshots/keys.png)
+
+A desktop app for the adapter's settings, made with
+[cpui](https://github.com/DEEIX-AI/cpui) (rendered on the CPU, no GPU or
+web view):
+
+* **Keys:** the TDV 2200 drawn as it is, coloured like the real keycaps.
+  Click a key, type what it should send (`F13`, `Ctrl+C`, `Mute`, `layer:1`
+  …, as in the man page) or pick a suggestion. Four layers; blue marks
+  changes, grey what falls through from the layer below.
+* **LEDs:** what each of the ten LEDs shows (a lock state, a layer, on, off).
+* **Options:** key click, layer beep, eager presses, 4800 baud; restart,
+  bootloader, defaults.
+* **Monitor:** every key event with what the adapter did, the active layers
+  and LEDs, and a field for sending command bytes to the keyboard.
+* **Import / Export** of the TOML settings file, **Save / Revert**.
+
+Until the firmware has its configuration interface (milestone 4), the window
+works with a **simulated adapter**: the adapter's real logic (`tdv-core`)
+running in the app, with a pretend keyboard and computer. On the Monitor
+page you can press keys on the drawing (hold for held keys) and watch layers,
+LEDs and Caps Lock respond. Adapters on USB are listed; an adapter with
+today's firmware is shown as having no configuration interface.
+
+Run it (Rust 1.89 or later):
+
+```sh
+cd adapter/rust
+cargo run --release -p tdv-gui
+```
+
+`tdv-gui --snapshot DIR` draws each page to PNG files without opening a
+window, and first checks clicking and holding keys with simulated pointer
+input; the screenshots here come from it. On Linux, using a real adapter
+without root needs the udev rule in the man page.
+
+| | |
+|---|---|
+| ![Layer 1, dark](tdv-gui/screenshots/keys-layer1.png) | ![Monitor](tdv-gui/screenshots/monitor.png) |
+
+The crates:
+
+* `tdv-core` (no_std, for the firmware too): keys (generated from
+  `firmware/keymap.csv` by `adapter/tools/make_keymap.py`), the action syntax,
+  settings, the protocol ([docs/config-protocol.md](../../docs/config-protocol.md))
+  and the adapter's logic: layers, LEDs, options, requests. `cargo test -p
+  tdv-core --features std` runs its tests.
+* `tdv-gui`: the window.
+* `tdv-fw`: the firmware; builds on its own, for the Pico (see below).
 
 ## Milestone 1: sniffer (`tdv-fw`)
 

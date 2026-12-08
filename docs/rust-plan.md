@@ -94,7 +94,7 @@ There's no second Pico to use as a debug probe. Options, cheapest first:
 1. **Skeleton:** Embassy project that receives from the keyboard and logs the bytes. Proves the UART setup. *Written and builds (`adapter/rust/tdv-fw`, USB serial sniffer); not yet tried on the adapter.*
 2. **Same as the CircuitPython version:** translator, HID keyboard with the compiled-in map, Caps LED, resync after plug-in. Then the CircuitPython version can be retired.
 3. **USB polish:** boot protocol, 1 ms polling, media keys.
-4. **Configuration in RAM:** `postcard-rpc` endpoints and `tdv-cli` with `info`, `monitor`, `get`/`set` and LED mapping.
+4. **Configuration in RAM:** the configuration protocol ([`config-protocol.md`](config-protocol.md); plain postcard + COBS frames rather than `postcard-rpc`) and `tdv-cli` with `info`, `monitor`, `get`/`set` and LED mapping. *The protocol, the adapter-side logic (`tdv-core`) and a GUI that uses them with a simulated adapter (`tdv-gui`) are written; the firmware doesn't serve it yet.*
 5. **Saving:** flash storage, factory reset, reboot into the bootloader.
 6. **Extras:** layers, macros, TOML import/export.
-7. **Optional:** GUI or web configurator (WebUSB over the same vendor interface).
+7. **Optional:** GUI or web configurator (WebUSB over the same vendor interface). *The GUI exists already: `adapter/rust/tdv-gui`, made with [cpui](https://github.com/DEEIX-AI/cpui).*
